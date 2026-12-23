@@ -304,6 +304,11 @@ private fun NdiSettingsOverlay(
                         Text("Source…")
                     }
                 }
+                // Required by the NDI SDK licence wherever NDI is selected.
+                Text(
+                    "NDI® is a registered trademark of Vizrt NDI AB · https://ndi.video/",
+                    style = MaterialTheme.typography.bodySmall,
+                )
                 Row(
                     Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),

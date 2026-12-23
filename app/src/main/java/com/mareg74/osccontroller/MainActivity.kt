@@ -1,5 +1,6 @@
 package com.mareg74.osccontroller
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.hardware.display.DisplayManager
 import android.os.Bundle
@@ -164,6 +165,8 @@ class MainActivity : ComponentActivity() {
         mainHandler.postDelayed(clear, UNMAPPED_HINT_HOLD_MS)
     }
 
+    // False positive: Activity.dispatchKeyEvent is public API; androidx only restricts its own override.
+    @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         // Always route DPAD_* to OSC and block Compose focus theft.
         // Odin may omit SOURCE_GAMEPAD; HAT axes are handled in motion events.

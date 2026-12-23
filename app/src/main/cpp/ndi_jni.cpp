@@ -150,13 +150,13 @@ static jfloatArray make_audio_array(JNIEnv* env, const NDIlib_audio_frame_v2_t& 
 } // namespace
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_mareg_osccontroller_ndi_NdiNative_nativeInit(JNIEnv*, jobject) {
+Java_com_mareg74_osccontroller_ndi_NdiNative_nativeInit(JNIEnv*, jobject) {
     std::lock_guard<std::mutex> lock(g_mu);
     return ensure_init_locked() ? JNI_TRUE : JNI_FALSE;
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_mareg_osccontroller_ndi_NdiNative_nativeShutdown(JNIEnv*, jobject) {
+Java_com_mareg74_osccontroller_ndi_NdiNative_nativeShutdown(JNIEnv*, jobject) {
     std::lock_guard<std::mutex> lock(g_mu);
     destroy_recv_locked();
     if (g_find) {
@@ -170,7 +170,7 @@ Java_com_mareg_osccontroller_ndi_NdiNative_nativeShutdown(JNIEnv*, jobject) {
 }
 
 extern "C" JNIEXPORT jobjectArray JNICALL
-Java_com_mareg_osccontroller_ndi_NdiNative_nativeDiscover(
+Java_com_mareg74_osccontroller_ndi_NdiNative_nativeDiscover(
     JNIEnv* env,
     jobject,
     jint timeout_ms
@@ -199,7 +199,7 @@ Java_com_mareg_osccontroller_ndi_NdiNative_nativeDiscover(
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_mareg_osccontroller_ndi_NdiNative_nativeConnect(
+Java_com_mareg74_osccontroller_ndi_NdiNative_nativeConnect(
     JNIEnv* env,
     jobject,
     jstring jname,
@@ -256,18 +256,18 @@ Java_com_mareg_osccontroller_ndi_NdiNative_nativeConnect(
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_mareg_osccontroller_ndi_NdiNative_nativeDisconnect(JNIEnv*, jobject) {
+Java_com_mareg74_osccontroller_ndi_NdiNative_nativeDisconnect(JNIEnv*, jobject) {
     std::lock_guard<std::mutex> lock(g_mu);
     destroy_recv_locked();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_mareg_osccontroller_ndi_NdiNative_nativeSetPaused(JNIEnv*, jobject, jboolean paused) {
+Java_com_mareg74_osccontroller_ndi_NdiNative_nativeSetPaused(JNIEnv*, jobject, jboolean paused) {
     g_paused = paused == JNI_TRUE;
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-Java_com_mareg_osccontroller_ndi_NdiNative_nativeIsConnected(JNIEnv*, jobject) {
+Java_com_mareg74_osccontroller_ndi_NdiNative_nativeIsConnected(JNIEnv*, jobject) {
     std::lock_guard<std::mutex> lock(g_mu);
     return g_recv != nullptr ? JNI_TRUE : JNI_FALSE;
 }
@@ -279,7 +279,7 @@ Java_com_mareg_osccontroller_ndi_NdiNative_nativeIsConnected(JNIEnv*, jobject) {
  * or null if nothing / paused drain.
  */
 extern "C" JNIEXPORT jobjectArray JNICALL
-Java_com_mareg_osccontroller_ndi_NdiNative_nativePoll(JNIEnv* env, jobject) {
+Java_com_mareg74_osccontroller_ndi_NdiNative_nativePoll(JNIEnv* env, jobject) {
     NDIlib_recv_instance_t recv = nullptr;
     int max_w = 0;
     int max_h = 0;
