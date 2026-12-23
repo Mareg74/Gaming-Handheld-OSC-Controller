@@ -51,6 +51,8 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            // Same key as 1.0.0 (local Android debug keystore) so updates install in place.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
