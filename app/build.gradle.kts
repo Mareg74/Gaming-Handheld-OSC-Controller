@@ -4,6 +4,12 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Licensed NDI SDK (gitignored). Without it the native bridge is skipped and the
+// app reports "SDK indisponible" in the NDI monitor.
+val ndiSdkDir = rootProject.file("third_party/ndi/NDI SDK for Android")
+val hasNdiSdk = ndiSdkDir.resolve("include/Processing.NDI.Lib.h").exists() &&
+    listOf("arm64-v8a", "armeabi-v7a").all { ndiSdkDir.resolve("lib/$it/libndi.so").exists() }
+
 android {
     namespace = "com.mareg74.osccontroller"
     compileSdk = 34
@@ -12,35 +18,41 @@ android {
         applicationId = "com.mareg74.osccontroller"
         minSdk = 26
         targetSdk = 34
-        versionCode = 11
-        versionName = "1.0.0"
+        versionCode = 12
+        versionName = "1.0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        externalNativeBuild {
-            cmake {
-                cppFlags += "-std=c++17"
-                arguments += listOf("-DANDROID_STL=c++_shared")
-                // AYN Thor is arm64; keep armeabi-v7a for broader devices.
-                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        if (hasNdiSdk) {
+            externalNativeBuild {
+                cmake {
+                    cppFlags += "-std=c++17"
+                    arguments += listOf("-DANDROID_STL=c++_shared")
+                    // AYN Thor is arm64; keep armeabi-v7a for broader devices.
+                    abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+                }
             }
         }
     }
-    externalNativeBuild {
-        cmake {
-            path = file("src/main/cpp/CMakeLists.txt")
-            version = "3.22.1"
+    if (hasNdiSdk) {
+        externalNativeBuild {
+            cmake {
+                path = file("src/main/cpp/CMakeLists.txt")
+                version = "3.22.1"
+            }
         }
     }
     sourceSets {
         getByName("main") {
             // Package prebuilt libndi.so from the local licensed SDK (gitignored).
             jniLibs.srcDir(
-                rootProject.file("third_party/ndi/NDI SDK for Android/lib"),
+                ndiSdkDir.resolve("lib"),
             )
         }
     }
     buildTypes {
         release {
             isMinifyEnabled = false
+            // Same key as 1.0.0 (local Android debug keystore) so updates install in place.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {

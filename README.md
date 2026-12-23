@@ -2,14 +2,14 @@
 
 Contrôleur OSC natif (Kotlin / Jetpack Compose) pour handheld gaming Android à double écran — conçu et validé sur **AYN Thor**. Manette physique + pages tactiles, mapping OSC UDP, projets nommés, moniteur OSC / NDI.
 
-**Version :** 1.0.0 · **Package :** `com.mareg74.osccontroller` · **Licence :** [Apache-2.0](LICENSE)
+**Version :** 1.0.1 · **Package :** `com.mareg74.osccontroller` · **Licence :** [Apache-2.0](LICENSE)
 
 **Code : Mareg74 · Assisté par Cursor**
 
 
 Native Kotlin/Compose OSC controller for dual-screen Android gaming handhelds — designed and validated on the **AYN Thor**. Physical gamepad + tactile pages, UDP OSC mapping, named projects, OSC / NDI monitors.
 
-**Version:** 1.0.0 · **Package:** `com.mareg74.osccontroller` · **License:** [Apache-2.0](LICENSE)
+**Version:** 1.0.1 · **Package:** `com.mareg74.osccontroller` · **License:** [Apache-2.0](LICENSE)
 
 **Code: Mareg74 · Assisted by Cursor**
 
@@ -63,12 +63,12 @@ Application Android landscape pour piloter un logiciel OSC (ex. Resolume Arena) 
 
 ### Installation (APK)
 
-1. Téléchargez `Gaming-Handheld-OSC-Controller-1.0.0.apk` depuis la [Release v1.0.0](https://github.com/Mareg74/Gaming-Handheld-OSC-Controller/releases/tag/v1.0.0)
+1. Téléchargez `Gaming-Handheld-OSC-Controller-1.0.1.apk` depuis la [Release v1.0.1](https://github.com/Mareg74/Gaming-Handheld-OSC-Controller/releases/tag/v1.0.1)
 2. Autorisez l’installation depuis une source inconnue si besoin
 3. Installez et lancez **OSC Controller**
 
 ```bash
-adb install -r Gaming-Handheld-OSC-Controller-1.0.0.apk
+adb install -r Gaming-Handheld-OSC-Controller-1.0.1.apk
 ```
 
 ### Compilation
@@ -124,7 +124,8 @@ Apache License 2.0 — voir [LICENSE](LICENSE).
 **Code : Mareg74 · Assisté par Cursor**
 
 
-AYN Thor, Resolume, NDI et autres marques appartiennent à leurs propriétaires respectifs.
+NDI® est une marque déposée de Vizrt NDI AB — [ndi.video](https://ndi.video/).
+AYN Thor, Resolume et autres marques appartiennent à leurs propriétaires respectifs.
 
 ---
 
@@ -158,12 +159,12 @@ Android landscape app to drive OSC software (e.g. Resolume Arena) from a Thor-cl
 
 ### Install (APK)
 
-1. Download `Gaming-Handheld-OSC-Controller-1.0.0.apk` from [Release v1.0.0](https://github.com/Mareg74/Gaming-Handheld-OSC-Controller/releases/tag/v1.0.0)
+1. Download `Gaming-Handheld-OSC-Controller-1.0.1.apk` from [Release v1.0.1](https://github.com/Mareg74/Gaming-Handheld-OSC-Controller/releases/tag/v1.0.1)
 2. Allow install from unknown sources if needed
 3. Install and launch **OSC Controller**
 
 ```bash
-adb install -r Gaming-Handheld-OSC-Controller-1.0.0.apk
+adb install -r Gaming-Handheld-OSC-Controller-1.0.1.apk
 ```
 
 ### Build
@@ -218,8 +219,8 @@ Apache License 2.0 — see [LICENSE](LICENSE).
 
 **Code: Mareg74 · Assisted by Cursor**
 
-
-AYN Thor, Resolume, NDI, and other marks belong to their respective owners.
+NDI® is a registered trademark of Vizrt NDI AB — [ndi.video](https://ndi.video/).
+AYN Thor, Resolume and other trademarks belong to their respective owners.
 
 ---
 
