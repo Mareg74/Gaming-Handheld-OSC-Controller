@@ -14,7 +14,7 @@ Contrôleur OSC **natif Android/Kotlin** pour l’AYN Thor (console de jeu dual-
 - **Priorité input:** les **touches / sticks de jeu** du Thor sont les contrôles principaux ; l’écran complète (labels, pages, mapping, réglages).
 - **Cibles OSC:** adresses génériques configurables + **catalogue de présélection** basé sur **Resolume Arena** (éviter la saisie une à une).
 - **Réseau v1:** OSC **UDP** bidirectionnel (envoi + écoute feedback).
-- **Base code:** greenfield natif (pas Capacitor / WebView). Le prototype `ThorOscControlDeck` et THOR LXCTRL (Art-Net) sont des **sources d’idées** seulement ; toute réutilisation concrète doit être **validée avec Mareg74**.
+- **Base code:** greenfield natif (pas Capacitor / WebView). THOR LXCTRL (Art-Net) est une **source d’idées** seulement ; toute réutilisation concrète doit être **validée avec Mareg74**.
 
 Hors périmètre v1: TCP, Companion/bridge, Capacitor, Art-Net/DMX, app lumière LXCTRL.
 
