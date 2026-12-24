@@ -20,6 +20,7 @@ import com.mareg74.osccontroller.ndi.NdiSession
 import com.mareg74.osccontroller.config.ProjectPart
 import com.mareg74.osccontroller.config.ProjectStore
 import com.mareg74.osccontroller.config.applyProjectParts
+import com.mareg74.osccontroller.feedback.FaderFeedback
 import com.mareg74.osccontroller.feedback.FeedbackStore
 import com.mareg74.osccontroller.mapping.MappingEngine
 import com.mareg74.osccontroller.net.OscUdpReceiver
@@ -29,6 +30,7 @@ import com.mareg74.osccontroller.ui.MonitorLog
 class ThorOscApp(context: Context) {
     val log = MonitorLog()
     val feedback = FeedbackStore()
+    val faderFeedback = FaderFeedback(feedback)
     /**
      * Live tactile fader fills shared across Primary + Presentation Compose trees.
      * Same widget id → same visual level when both screens show the same Play page.
