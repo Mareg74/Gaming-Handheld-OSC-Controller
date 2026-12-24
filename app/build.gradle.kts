@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -9,6 +11,12 @@ plugins {
 val ndiSdkDir = rootProject.file("third_party/ndi/NDI SDK for Android")
 val hasNdiSdk = ndiSdkDir.resolve("include/Processing.NDI.Lib.h").exists() &&
     listOf("arm64-v8a", "armeabi-v7a").all { ndiSdkDir.resolve("lib/$it/libndi.so").exists() }
+
+// Release key: described by keystore.properties (gitignored, with the keystore itself kept
+// outside the repository). Without it, release builds are left unsigned.
+val releaseKey = rootProject.file("keystore.properties").takeIf { it.exists() }?.let { file ->
+    Properties().apply { file.reader().use { load(it) } }
+}
 
 android {
     namespace = "com.mareg74.osccontroller"
@@ -48,11 +56,20 @@ android {
             )
         }
     }
+    signingConfigs {
+        releaseKey?.let { key ->
+            create("release") {
+                storeFile = file(key.getProperty("storeFile"))
+                storePassword = key.getProperty("storePassword")
+                keyAlias = key.getProperty("keyAlias")
+                keyPassword = key.getProperty("storePassword")
+            }
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Same key as 1.0.0 (local Android debug keystore) so updates install in place.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
     compileOptions {

@@ -17,3 +17,9 @@ app/src/main/jniLibs/
 tmp/
 *.apk
 !docs/**/*.apk
+
+# Release signing (never commit)
+/keystore.properties
+*.jks
+*.keystore
+*.p12
