@@ -1,5 +1,6 @@
 package com.mareg74.osccontroller.ui
 
+import android.os.SystemClock
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -33,6 +34,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -82,6 +84,7 @@ private fun pressedFillColor(widget: TactileWidget): Color =
     Color(darkenArgb(parseFillArgb(widget.resolvedFillHex()) ?: 0xFF3DDC84.toInt()))
 
 private const val UnmappedHintHoldMs = 1400L
+private const val FaderFeedbackPollMs = 50L
 
 /**
  * Play surface for tactile pages (top or bottom).
@@ -339,6 +342,21 @@ fun TactilePlayCanvas(
     val resolvedWidgets = baseWidgets.map { liveGeom[it.id] ?: it }
     // Shared with the other display — local remember would desync Primary ↔ Presentation.
     val faderLevels = app.tactileFaderLevels
+    if (!editable) {
+        // Polled rather than pushed: Resolume can send hundreds of messages per second.
+        LaunchedEffect(page) {
+            while (true) {
+                val now = SystemClock.uptimeMillis()
+                app.config.widgetsOn(page).forEach { w ->
+                    if (w.kind == TactileKind.FADER) {
+                        app.faderFeedback.poll(w.id, app.config.mappingOn(page, w.id), now)
+                            ?.let { faderLevels[w.id] = it }
+                    }
+                }
+                delay(FaderFeedbackPollMs)
+            }
+        }
+    }
     val scheme = MaterialTheme.colorScheme
     val faderTrack = scheme.surfaceVariant
     val faderWell = scheme.surfaceContainerHighest
@@ -453,6 +471,14 @@ fun TactilePlayCanvas(
                             val label = widget.label.ifBlank { "FADER" }
                             // Local to this canvas — opacity while dragging; level itself is shared.
                             var dragging by remember(widget.id) { mutableStateOf(false) }
+                            val releaseFader = {
+                                dragging = false
+                                app.faderFeedback.onDragEnd(widget.id, SystemClock.uptimeMillis())
+                            }
+                            // Leaving the page mid-drag cancels the gesture without a callback.
+                            DisposableEffect(widget.id) {
+                                onDispose { if (dragging) releaseFader() }
+                            }
                             val pct = (level * 100f).roundToInt().coerceIn(0, 100)
                             Column(
                                 Modifier
@@ -488,9 +514,10 @@ fun TactilePlayCanvas(
                                                             originLevel = faderLevels[widget.id] ?: 0f
                                                             accumY = 0f
                                                             dragging = true
+                                                            app.faderFeedback.onDragStart(widget.id)
                                                         },
-                                                        onDragEnd = { dragging = false },
-                                                        onDragCancel = { dragging = false },
+                                                        onDragEnd = { releaseFader() },
+                                                        onDragCancel = { releaseFader() },
                                                         onDrag = { change, dragAmount ->
                                                             change.consume()
                                                             accumY += dragAmount.y

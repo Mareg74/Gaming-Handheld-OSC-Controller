@@ -150,6 +150,14 @@ class MappingEngine {
             return min + t01 * (max - min)
         }
 
+        /** Inverse of [remapFloat] for a tactile fader; null when the value has no level. */
+        fun levelFromFloat(value: Float, min: Float?, max: Float?): Float? {
+            if (!value.isFinite()) return null
+            if (min == null || max == null) return value.coerceIn(0f, 1f)
+            if (min == max) return null
+            return ((value - min) / (max - min)).coerceIn(0f, 1f)
+        }
+
         fun isTriggerAxis(control: ControlId): Boolean =
             control == ControlId.AXIS_L2 || control == ControlId.AXIS_R2
 
