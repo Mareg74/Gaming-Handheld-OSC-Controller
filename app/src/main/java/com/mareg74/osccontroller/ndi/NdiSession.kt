@@ -208,6 +208,6 @@ class NdiSession(
     }
 
     companion object {
-        const val SDK_UNAVAILABLE_MESSAGE = "SDK NDI indisponible (plan B non activé)"
+        const val SDK_UNAVAILABLE_MESSAGE = "SDK NDI indisponible"
     }
 }

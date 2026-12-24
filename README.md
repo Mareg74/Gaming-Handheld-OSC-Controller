@@ -44,7 +44,7 @@ Application Android landscape pour piloter un logiciel OSC (ex. Resolume Arena) 
 - **Mapping** — éditeur visuel Pad + éditeur libre Tactile (grille, taille, couleur, adresse OSC)
 - **Projets** — sauvegarde / ouverture / import-export de configs nommées
 - **Moniteur OSC** — journal IN/OUT UDP
-- **Moniteur NDI** — aperçu source NDI (SDK licencié optionnel)
+- **Moniteur NDI** — aperçu d’une source NDI (inclus dans l’APK publié)
 - **Dual screen** — UI principale + présentation sur l’écran bas
 
 ### Fonctionnalités
@@ -59,7 +59,7 @@ Application Android landscape pour piloter un logiciel OSC (ex. Resolume Arena) 
 
 - Handheld Android **API 26+** (arm64-v8a / armeabi-v7a), idéalement dual-screen type AYN Thor
 - Réseau local vers la machine OSC (Resolume, etc.)
-- Pour NDI : **NDI SDK Advanced for Android** (licencié, non inclus — voir ci-dessous)
+- Pour compiler avec NDI : **NDI SDK for Android** (non inclus dans le dépôt — voir [NDI](#ndi-optionnel))
 
 ### Installation (APK)
 
@@ -100,11 +100,20 @@ Sur dual screen, l’écran bas suit Play / Mapping selon le mode présentation 
 
 ### NDI (optionnel)
 
-Le SDK NDI Advanced **n’est pas** dans ce dépôt (licence).
+**APK publié :** le moniteur NDI fonctionne directement, sans rien installer.
 
-1. Installer le SDK sous `third_party/ndi/` jusqu’à obtenir `third_party/ndi/NDI SDK for Android/` (avec `lib/<abi>/libndi.so`)
-2. Rebuild : `./gradlew :app:assembleDebug`
-3. Sans SDK → le moniteur NDI affiche « SDK indisponible »
+**Compilation :** le **NDI SDK for Android** n’est pas dans ce dépôt (licence NDI). Pour inclure le moniteur NDI :
+
+1. Téléchargez le SDK depuis [ndi.video](https://ndi.video/for-developers/ndi-sdk/download/)
+2. Placez-le dans `third_party/ndi/NDI SDK for Android/`, avec :
+   - `include/`
+   - `lib/arm64-v8a/libndi.so`
+   - `lib/armeabi-v7a/libndi.so`
+3. Recompilez : `./gradlew :app:assembleDebug`
+
+Sans le SDK, l’application compile et fonctionne ; seul le moniteur NDI est inactif et affiche « SDK NDI indisponible ».
+
+La bibliothèque NDI reste soumise à la licence de Vizrt NDI AB, pas à la licence Apache-2.0 de ce projet.
 
 ### Structure du dépôt
 
@@ -140,7 +149,7 @@ Android landscape app to drive OSC software (e.g. Resolume Arena) from a Thor-cl
 - **Mapping** — visual Pad editor + freeform Tactile editor
 - **Projects** — named save / open / import-export
 - **OSC Monitor** — UDP IN/OUT log
-- **NDI Monitor** — optional licensed SDK preview
+- **NDI Monitor** — NDI source preview (included in the released APK)
 - **Dual screen** — primary UI + bottom presentation display
 
 ### Features
@@ -155,7 +164,7 @@ Android landscape app to drive OSC software (e.g. Resolume Arena) from a Thor-cl
 
 - Android **API 26+** handheld (arm64-v8a / armeabi-v7a), ideally dual-screen (AYN Thor)
 - LAN path to the OSC host
-- For NDI: **NDI SDK Advanced for Android** (licensed, not bundled)
+- To build with NDI: **NDI SDK for Android** (not in this repository — see [NDI](#ndi-optional))
 
 ### Install (APK)
 
@@ -196,11 +205,20 @@ On dual-screen devices, the bottom display follows Play / Mapping presentation m
 
 ### NDI (optional)
 
-The NDI Advanced SDK is **not** in this repository.
+**Released APK:** the NDI monitor works out of the box, with nothing to install.
 
-1. Install under `third_party/ndi/` until you have `third_party/ndi/NDI SDK for Android/`
-2. Rebuild with Gradle
-3. Without the SDK, NDI Monitor shows “SDK unavailable”
+**Building:** the **NDI SDK for Android** is not in this repository (NDI licence). To include the NDI monitor:
+
+1. Download the SDK from [ndi.video](https://ndi.video/for-developers/ndi-sdk/download/)
+2. Place it in `third_party/ndi/NDI SDK for Android/`, with:
+   - `include/`
+   - `lib/arm64-v8a/libndi.so`
+   - `lib/armeabi-v7a/libndi.so`
+3. Rebuild: `./gradlew :app:assembleDebug`
+
+Without the SDK, the app still builds and runs; only the NDI monitor is inactive and shows “SDK NDI indisponible” (NDI SDK unavailable).
+
+The NDI library remains under the Vizrt NDI AB licence, not this project's Apache-2.0 licence.
 
 ### Repository layout
 
