@@ -5,7 +5,7 @@ plugins {
 }
 
 // Licensed NDI SDK (gitignored). Without it the native bridge is skipped and the
-// app reports "SDK indisponible" in the NDI monitor.
+// app reports "SDK NDI indisponible" in the NDI monitor.
 val ndiSdkDir = rootProject.file("third_party/ndi/NDI SDK for Android")
 val hasNdiSdk = ndiSdkDir.resolve("include/Processing.NDI.Lib.h").exists() &&
     listOf("arm64-v8a", "armeabi-v7a").all { ndiSdkDir.resolve("lib/$it/libndi.so").exists() }
