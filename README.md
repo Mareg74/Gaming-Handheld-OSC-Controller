@@ -44,7 +44,7 @@ Application Android landscape pour piloter un logiciel OSC (ex. Resolume Arena) 
 - **Mapping** — éditeur visuel Pad + éditeur libre Tactile (grille, taille, couleur, adresse OSC)
 - **Projets** — sauvegarde / ouverture / import-export de configs nommées
 - **Moniteur OSC** — journal IN/OUT UDP
-- **Moniteur NDI** — aperçu d’une source NDI (inclus dans l’APK publié)
+- **Moniteur NDI** — aperçu d’une source NDI (nécessite le SDK NDI à la compilation, absent de l’APK publié)
 - **Dual screen** — UI principale + présentation sur l’écran bas
 
 ### Fonctionnalités
@@ -100,7 +100,7 @@ Sur dual screen, l’écran bas suit Play / Mapping selon le mode présentation 
 
 ### NDI (optionnel)
 
-**APK publié :** le moniteur NDI fonctionne directement, sans rien installer.
+**APK publié :** il ne contient pas la bibliothèque NDI. Le moniteur NDI y affiche « SDK NDI indisponible » ; tout le reste fonctionne.
 
 **Compilation :** le **NDI SDK for Android** n’est pas dans ce dépôt (licence NDI). Pour inclure le moniteur NDI :
 
@@ -149,7 +149,7 @@ Android landscape app to drive OSC software (e.g. Resolume Arena) from a Thor-cl
 - **Mapping** — visual Pad editor + freeform Tactile editor
 - **Projects** — named save / open / import-export
 - **OSC Monitor** — UDP IN/OUT log
-- **NDI Monitor** — NDI source preview (included in the released APK)
+- **NDI Monitor** — NDI source preview (needs the NDI SDK at build time; not in the released APK)
 - **Dual screen** — primary UI + bottom presentation display
 
 ### Features
@@ -205,7 +205,7 @@ On dual-screen devices, the bottom display follows Play / Mapping presentation m
 
 ### NDI (optional)
 
-**Released APK:** the NDI monitor works out of the box, with nothing to install.
+**Released APK:** it does not contain the NDI library. The NDI monitor shows “SDK NDI indisponible” (NDI SDK unavailable); everything else works.
 
 **Building:** the **NDI SDK for Android** is not in this repository (NDI licence). To include the NDI monitor:
 
