@@ -19,7 +19,7 @@
 - Input priority: **physical gamepad first**; screen is labels / pages / mapping / settings
 - Dual-screen: top = controls/mapping/settings ; bottom Presentation = Monitor + Button legend tabs
 - Resolume: **generic OSC** + **embedded Arena preset catalog** (asset JSON)
-- Reuse from `ThorOscControlDeck` / LXCTRL: **ideas only** — ask Mareg74 before copying concrete code
+- Reuse from LXCTRL: **ideas only** — ask Mareg74 before copying concrete code
 - `JAVA_HOME`: `/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home` (if present)
 - No modal dialogs on the gamepad hot path
 - Do not implement TCP, Companion bridge, Art-Net/DMX, or LXCTRL integration
